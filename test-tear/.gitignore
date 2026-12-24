@@ -1,0 +1,3 @@
+node_modules/
+.tear/
+__pycache__/

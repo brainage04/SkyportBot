@@ -1,0 +1,13 @@
+# ~/.config/skyport-bot/config.toml. Not secret: the tokens live in the files `token` and `github-token` beside it.
+
+# The Skyport Minigames server id (`skyport-bot check` prints it). Optional while the bot is in only that server.
+# guild_id = 123456789012345678
+
+# Roles (names or ids) whose members may mark feedback, besides the owner and administrators.
+# Empty: everyone with Manage Messages.
+feedback_roles = ["Staff"]
+
+# The repo that gets the issues. Needed once a GitHub token exists.
+# github_repo = "example/feedback"
+# data_dir = "~/.local/state/skyport-bot"
+# reaction = "📝"

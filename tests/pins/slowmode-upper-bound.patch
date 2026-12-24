@@ -1,0 +1,13 @@
+diff --git a/src/skyport_bot/plan.py b/src/skyport_bot/plan.py
+index eaeb3aa..8dd2c9d 100644
+--- a/src/skyport_bot/plan.py
++++ b/src/skyport_bot/plan.py
+@@ -175,7 +175,7 @@ def _parse_channel(raw: dict[str, Any]) -> Spec:
+         slow = raw["slowmode"]
+         if ctype not in TEXT_LIKE:
+             raise PlanError(f"{label}: only text, announcement and forum channels take slowmode here")
+-        if not isinstance(slow, int) or not 0 <= slow <= MAX_SLOWMODE_SECONDS:
++        if not isinstance(slow, int) or not 0 <= slow < MAX_SLOWMODE_SECONDS:
+             raise PlanError(f"{label}: slowmode is seconds, 0 to {MAX_SLOWMODE_SECONDS}")
+         spec.fields["slowmode"] = slow
+     if "sync_permissions" in raw:

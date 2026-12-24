@@ -1,0 +1,15 @@
+{
+  "name": "skyport-bot-tear",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test:tear": "tear test skyportbot.tear.ts --fixed --runs 250 --seed 5297",
+    "test:plant": "tear test skyportbot.tear.ts --plant-bug --runs 25 --seed 5297",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "0.3.1",
+    "@types/bun": "1.4.5",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# vendor-to-nixos DIRECTORY: copies the committed package into a NixOS configuration.
+# It refuses a dirty tree, so the vendored copy always matches a commit; the commit id goes in the copy's VERSION.
+set -euo pipefail
+repo=$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)
+dest=${1:?usage: scripts/vendor-to-nixos DIRECTORY}
+
+if [ -n "$(git -C "$repo" status --porcelain -- src)" ]; then
+  echo "src/ has uncommitted changes; commit them first" >&2
+  exit 1
+fi
+mkdir -p "$dest"
+rm -rf "$dest/skyport_bot"
+git -C "$repo" archive HEAD src/skyport_bot | tar -x -C "$dest" --strip-components=1
+git -C "$repo" rev-parse HEAD > "$dest/VERSION"
+echo "vendored $(cat "$dest/VERSION") into $dest"

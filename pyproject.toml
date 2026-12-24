@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skyport-bot"
+version = "0.1.0"
+description = "Skyport Minigames Discord bot: feedback items, channel export, server layout plans"
+requires-python = ">=3.12"
+# The same version nixpkgs ships at the pinned revision (flake.lock).
+dependencies = ["discord.py==2.6.4"]
+
+[project.scripts]
+skyport-bot = "skyport_bot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

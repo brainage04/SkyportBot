@@ -1,0 +1,203 @@
+# Skyport Minigames layout: the plan behind PROPOSAL.md. Nothing in it is applied until the server owner
+# runs `skyport-bot apply plans/proposal.toml` (dry run first). Format: plans/README.md.
+#
+# Roles are listed top to bottom; new roles are created just above @everyone, in this order.
+
+[[roles]]
+name = "Staff"
+color = "#e67e22"
+hoist = true
+mentionable = false
+permissions = [
+  "kick_members", "ban_members", "moderate_members", "manage_messages", "manage_threads", "manage_nicknames",
+  "mute_members", "deafen_members", "move_members", "view_audit_log", "mention_everyone",
+]
+
+[[roles]]
+name = "Playtester"
+color = "#3498db"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "Owner"
+color = "#ffaa00"
+hoist = true
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "Operator"
+color = "#e67e22"
+hoist = true
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "Moderator"
+color = "#e67e22"
+hoist = true
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "YouTube"
+color = "#ff5555"
+hoist = true
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "MVP++"
+color = "#ffaa00"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "MVP+"
+color = "#55ffff"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "MVP"
+color = "#55ffff"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "VIP+"
+color = "#55ff55"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "VIP"
+color = "#55ff55"
+hoist = false
+mentionable = false
+permissions = []
+
+[[roles]]
+name = "@everyone"
+permissions = [
+  "view_channel", "create_instant_invite", "change_nickname", "read_message_history",
+  "send_messages", "send_messages_in_threads", "create_public_threads", "embed_links", "attach_files",
+  "add_reactions", "use_external_emojis", "use_external_stickers", "use_application_commands", "send_polls",
+  "connect", "speak", "stream", "use_voice_activation", "use_embedded_activities", "send_voice_messages",
+  "use_soundboard", "request_to_speak",
+]
+
+# --- Information: read-only for players ------------------------------------------------------------------------
+
+[[categories]]
+name = "Information"
+[[categories.overwrites]]
+target = "@everyone"
+deny = ["send_messages", "send_messages_in_threads", "create_public_threads", "create_private_threads"]
+[[categories.overwrites]]
+target = "Staff"
+allow = ["send_messages", "send_messages_in_threads"]
+
+[[channels]]
+name = "welcome"
+category = "Information"
+topic = "Rules, the server address and how to join"
+
+[[channels]]
+name = "announcements"
+category = "Information"
+topic = "Server news. Get the Playtester role to be pinged for playtests."
+
+[[channels]]
+name = "changelog"
+category = "Information"
+topic = "What changed in each update"
+
+# --- Community ---------------------------------------------------------------------------------------------------
+
+[[categories]]
+name = "Community"
+
+[[channels]]
+name = "general"
+category = "Community"
+sync_permissions = true
+
+[[channels]]
+name = "looking-for-party"
+category = "Community"
+topic = "Find people to queue with"
+slowmode = 10
+
+[[channels]]
+name = "media"
+category = "Community"
+topic = "Screenshots and clips"
+
+# --- Feedback and help -------------------------------------------------------------------------------------------
+
+[[categories]]
+name = "Feedback"
+
+[[channels]]
+name = "feedback"
+category = "Feedback"
+topic = "Ideas and bugs for Skyport Minigames. Staff collect them for the team; in game, /feedback works too."
+slowmode = 30
+sync_permissions = true
+
+[[channels]]
+name = "help"
+category = "Feedback"
+topic = "Questions about playing"
+
+# --- Voice -------------------------------------------------------------------------------------------------------
+
+[[categories]]
+name = "Voice"
+
+[[channels]]
+name = "Lobby"
+type = "voice"
+category = "Voice"
+
+[[channels]]
+name = "Party 1"
+type = "voice"
+category = "Voice"
+
+[[channels]]
+name = "Party 2"
+type = "voice"
+category = "Voice"
+
+# --- Staff: hidden from players ----------------------------------------------------------------------------------
+
+[[categories]]
+name = "Staff"
+[[categories.overwrites]]
+target = "@everyone"
+deny = ["view_channel"]
+[[categories.overwrites]]
+target = "Staff"
+allow = ["view_channel"]
+
+[[channels]]
+name = "staff-chat"
+category = "Staff"
+
+[[channels]]
+name = "mod-log"
+category = "Staff"
+topic = "AutoMod alerts and moderation notes"
+
+[[channels]]
+name = "Staff Voice"
+type = "voice"
+category = "Staff"
